@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'visual_localization_node = terrain_navigation_visual.camera_localization_node:main',
         ],
     },
 )

@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'gps_ground_truth = terrain_navigation_evaluation.gps_ground_truth:main',
         ],
     },
 )

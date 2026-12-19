@@ -10,6 +10,7 @@ find_package(ament_cmake REQUIRED)
 
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
 install(FILES
+  config/uav.rviz
   ../project_gazebo/config/world.yaml
   ../project_gazebo/config/world_swarm.yaml
   ../project_gazebo/config/config.yaml
@@ -19,6 +20,7 @@ install(FILES
   DESTINATION share/${PROJECT_NAME}/config
 )
 install(PROGRAMS ../project_gazebo/utils/keyboard_teleoperation.py
+  scripts/generate_world.py
   DESTINATION lib/${PROJECT_NAME}
 )
 # uncomment the following section in order to fill in
@@ -26,6 +28,9 @@ install(PROGRAMS ../project_gazebo/utils/keyboard_teleoperation.py
 # find_package(<dependency> REQUIRED)
 
 if(BUILD_TESTING)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME generate_world
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_generate_world.py)
   find_package(ament_lint_auto REQUIRED)
   # the following line skips the linter which checks for copyrights
   # comment the line when a copyright and license is added to all source files
